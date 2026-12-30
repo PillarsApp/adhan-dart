@@ -119,6 +119,7 @@ params.adjustments.fajr = 2;
 | `rounding` | Value from the Rounding object, how each time is rounded to the minute. Default `nearest` |
 | `polarCircleResolution` | Value from the PolarCircleResolution object, how days inside the polar circles without computable times are resolved. Default `aqrabBalad` |
 | `hourAngleCorrection` | Value from the HourAngleCorrection object, how the time the sun reaches each prayer's angle is corrected and validated. Default `iterative` |
+| `civilOffset` | `Duration`, the UTC offset of the local clock at noon of the requested date. Set it near the International Date Line, where the longitude alone can give the times of the date before or after. It has no effect when it differs from the longitude's mean solar time by more than 3 hours, when it is a day or more, or on published times. Default null, which chooses the day from the longitude |
 
 **CalculationMethod**
 

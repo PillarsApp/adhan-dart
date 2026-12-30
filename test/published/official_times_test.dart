@@ -215,14 +215,18 @@ void main() {
       (HourAngleCorrection.iterative, DateTime.utc(2026, 2, 18, 4, 16)),
       (HourAngleCorrection.singlePass, DateTime.utc(2026, 2, 18, 4, 15)),
     ]) {
-      test('${correction.name} gives Asr at $asr', () {
-        expect(
-            PrayerTimes.official(chatham,
-                    parameters: _parameters(madhab: Madhab.hanafi)
-                      ..hourAngleCorrection = correction,
-                    utcOffset: Duration())
-                .asr,
-            asr);
+      test('${correction.name} gives Asr at $asr with and without civilOffset',
+          () {
+        for (final civilOffset in [null, Duration(hours: 13, minutes: 45)]) {
+          expect(
+              PrayerTimes.official(chatham,
+                      parameters: _parameters(madhab: Madhab.hanafi)
+                        ..hourAngleCorrection = correction
+                        ..civilOffset = civilOffset,
+                      utcOffset: Duration())
+                  .asr,
+              asr);
+        }
       });
     }
   });
