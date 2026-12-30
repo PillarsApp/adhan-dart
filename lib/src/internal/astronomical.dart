@@ -168,12 +168,18 @@ class Astronomical {
   /// @param L the longitude
   /// @param Θ0 the sidereal time
   /// @param α2 the right ascension
+  /// @param civilOffset the UTC offset of the local clock at noon
   /// @return the approximate transite
   static double approximateTransit(double L, double theta0, double alpha2,
-      {HourAngleCorrection correction = HourAngleCorrection.iterative}) {
+      {HourAngleCorrection correction = HourAngleCorrection.iterative,
+      Duration? civilOffset}) {
     /* Equation from page Astronomical Algorithms 102 */
     final Lw = L * -1;
     final m0 = DoubleUtil.normalizeWithBound((alpha2 + Lw - theta0) / 360, 1);
+    final noon = civilNoon(civilOffset, L);
+    if (noon != null) {
+      return m0 + (noon - m0).roundToDouble();
+    }
     if (!correction.anchorsTransitToLongitude) {
       return m0;
     }
@@ -187,6 +193,32 @@ class Astronomical {
       return m0 + 1.0;
     }
     return m0;
+  }
+
+  /// Local noon as a fraction of the UTC day of the same date, or null when
+  /// the offset is unset, is a day or more, or differs from the longitude's
+  /// mean solar time by more than 4 hours, measured around the clock
+  /// @param civilOffset the UTC offset of the local clock at noon
+  /// @param L the longitude
+  /// @return local noon as a fraction of the UTC day
+  static double? civilNoon(Duration? civilOffset, double L) {
+    const secondsPerDay = 86400.0;
+    const secondsPerDegree = 240.0;
+    const maximumClockDifference = 4 * 3600.0;
+    if (civilOffset == null) {
+      return null;
+    }
+    final offset = civilOffset.inMicroseconds / Duration.microsecondsPerSecond;
+    if (offset.abs() >= secondsPerDay) {
+      return null;
+    }
+    final difference = L * secondsPerDegree - offset;
+    final aroundTheClock = difference -
+        secondsPerDay * (difference / secondsPerDay).roundToDouble();
+    if (aroundTheClock.abs() > maximumClockDifference) {
+      return null;
+    }
+    return 0.5 - offset / secondsPerDay;
   }
 
   /// The time at which the sun is at its highest point in the sky (in universal time)

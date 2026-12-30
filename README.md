@@ -119,6 +119,7 @@ params.adjustments.fajr = 2;
 | `rounding` | Value from the Rounding object, how each time is rounded to the minute. Default `nearest` |
 | `polarCircleResolution` | Value from the PolarCircleResolution object, how days inside the polar circles without computable times are resolved. Default `aqrabBalad` |
 | `hourAngleCorrection` | Value from the HourAngleCorrection object, how the time the sun reaches each prayer's angle is corrected and validated. Default `iterative` |
+| `civilOffset` | `Duration`, the UTC offset of the local clock at noon of the requested date. Set it near the International Date Line, where the longitude alone can give the times of the date before or after. It has no effect when it differs from the longitude's mean solar time by more than 4 hours, when it is a day or more, or on published times. Default null, which chooses the day from the longitude |
 
 **CalculationMethod**
 
@@ -180,14 +181,14 @@ Inside the polar circles the sun may not rise or set, or may not reach the angle
 
 | Value | Description |
 | ----- | ----------- |
-| `iterative` | Repeats the hour angle correction until it converges or ten passes have run, rejects an Asr angle the sun does not reach that day, treats a day whose times come out of order, or less than five minutes apart, as one whose times cannot be computed, and at longitudes near 180 degrees picks the solar transit nearest the longitude's mean noon, so consecutive days never jump by a day. This is the default |
+| `iterative` | Repeats the hour angle correction until it converges or ten passes have run, rejects an Asr angle the sun does not reach that day, treats a day whose times come out of order, or less than five minutes apart, as one whose times cannot be computed, and at longitudes near 180 degrees, unless `civilOffset` applies, picks the solar transit nearest the longitude's mean noon, so consecutive days never jump by a day. This is the default |
 | `singlePass` | Applies the hour angle correction once and keeps every time it produces, as versions before 2.4.0 did |
 
 #### Keeping the times of version 2.3.0
 
 The default, `iterative`, moves times most where the sun's altitude changes slowly. Measured for 2026 with the default `highLatitudeRule`, `middle_of_the_night`: Isha at London under `muslim_world_league` moves 4 minutes on 16 July, Isha at Reykjavik under `north_america` 41 minutes on 25 August, and Isha at Edmonton with 18 degree Fajr and Isha angles 43 minutes on 13 May. With `seventh_of_the_night`, which `HighLatitudeRule.recommended` picks above 48 degrees, those three places do not move on any day of 2026. At Tromso, Asr under `muslim_world_league` moves 50 minutes on 21 January and Fajr under `moon_sighting_committee` 116 minutes on 17 May, under either rule.
 
-Near longitude 180 the day can move. At Suva, version 2.3.0 returned the next local day's times from 20 September to 12 December 2026, and `iterative` returns the requested day. At the Chatham Islands, `iterative` returns the next local day's times on every day of 2026, because mean noon at that longitude on the requested date, counted in UTC, already falls on the next local day there. Version 2.3.0 did the same except from 4 to 19 February 2026, where it returned the requested day, so `iterative` moves those 16 days one day later.
+Near longitude 180 the day can move, unless `civilOffset` applies. At Suva, version 2.3.0 returned the next local day's times from 20 September to 12 December 2026, and `iterative` returns the requested day. At the Chatham Islands, `iterative` returns the next local day's times on every day of 2026, because mean noon at that longitude on the requested date, counted in UTC, already falls on the next local day there. Version 2.3.0 did the same except from 4 to 19 February 2026, where it returned the requested day, so `iterative` moves those 16 days one day later.
 
 Inside the polar circles, days that threw now resolve through `polarCircleResolution`. To keep the times version 2.3.0 computed, set `hourAngleCorrection` to `singlePass` and `polarCircleResolution` to `unresolved`. With `singlePass` alone, the default `aqrabBalad` search keeps the first latitude whose times compute without checking their order. At Tromso, on 162 of the 2,190 day and method pairs of the 2026 parity grid in `tool/parity/`, where version 2.3.0 threw, it returns Asr before Dhuhr or Maghrib before Asr.
 

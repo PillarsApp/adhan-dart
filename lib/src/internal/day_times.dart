@@ -53,9 +53,11 @@ class DayTimes {
       CalculationParameters parameters) {
     final rule = RoundingRule.of(parameters.rounding);
     final correction = parameters.hourAngleCorrection;
-    final solarTime = SolarTime(date, coordinates, correction);
+    final civilOffset = parameters.civilOffset;
+    final solarTime = SolarTime(date, coordinates, correction, civilOffset);
     final tomorrow = date.add(Duration(days: 1));
-    final tomorrowSolarTime = SolarTime(tomorrow, coordinates, correction);
+    final tomorrowSolarTime =
+        SolarTime(tomorrow, coordinates, correction, civilOffset);
 
     final sunrise = rule.instant(date, solarTime.sunrise);
     final sunset = rule.instant(date, solarTime.sunset);

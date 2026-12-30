@@ -1,0 +1,547 @@
+{
+  "output": "UTC",
+  "fajrAngle": 18.0,
+  "ishaAngle": 17.0,
+  "cases": [
+    {
+      "place": "Apia",
+      "latitude": -13.8333,
+      "longitude": -171.75,
+      "date": "2026-01-01",
+      "civilOffsetSeconds": 46800,
+      "expected": {
+        "fajr": "2025-12-31T15:43:02Z",
+        "sunrise": "2025-12-31T17:02:23Z",
+        "dhuhr": "2025-12-31T23:30:19Z",
+        "asr": "2026-01-01T02:55:31Z",
+        "maghrib": "2026-01-01T05:58:11Z",
+        "isha": "2026-01-01T07:12:44Z"
+      }
+    },
+    {
+      "place": "Apia",
+      "latitude": -13.8333,
+      "longitude": -171.75,
+      "date": "2026-06-21",
+      "civilOffsetSeconds": 46800,
+      "expected": {
+        "fajr": "2026-06-20T16:33:04Z",
+        "sunrise": "2026-06-20T17:49:24Z",
+        "dhuhr": "2026-06-20T23:28:42Z",
+        "asr": "2026-06-21T02:43:13Z",
+        "maghrib": "2026-06-21T05:08:00Z",
+        "isha": "2026-06-21T06:19:56Z"
+      }
+    },
+    {
+      "place": "Nukualofa",
+      "latitude": -21.1393,
+      "longitude": -175.2049,
+      "date": "2026-01-01",
+      "civilOffsetSeconds": 46800,
+      "expected": {
+        "fajr": "2025-12-31T15:37:26Z",
+        "sunrise": "2025-12-31T17:02:12Z",
+        "dhuhr": "2025-12-31T23:44:08Z",
+        "asr": "2026-01-01T03:03:12Z",
+        "maghrib": "2026-01-01T06:25:59Z",
+        "isha": "2026-01-01T07:45:30Z"
+      }
+    },
+    {
+      "place": "Nukualofa",
+      "latitude": -21.1393,
+      "longitude": -175.2049,
+      "date": "2026-06-21",
+      "civilOffsetSeconds": 46800,
+      "expected": {
+        "fajr": "2026-06-20T16:57:50Z",
+        "sunrise": "2026-06-20T18:17:08Z",
+        "dhuhr": "2026-06-20T23:42:31Z",
+        "asr": "2026-06-21T02:46:59Z",
+        "maghrib": "2026-06-21T05:07:55Z",
+        "isha": "2026-06-21T06:22:40Z"
+      }
+    },
+    {
+      "place": "Kiritimati",
+      "latitude": 1.8721,
+      "longitude": -157.4278,
+      "date": "2026-01-01",
+      "civilOffsetSeconds": 50400,
+      "expected": {
+        "fajr": "2025-12-31T15:17:42Z",
+        "sunrise": "2025-12-31T16:32:27Z",
+        "dhuhr": "2025-12-31T22:33:00Z",
+        "asr": "2026-01-01T01:57:44Z",
+        "maghrib": "2026-01-01T04:33:34Z",
+        "isha": "2026-01-01T05:43:55Z"
+      }
+    },
+    {
+      "place": "Kiritimati",
+      "latitude": 1.8721,
+      "longitude": -157.4278,
+      "date": "2026-06-21",
+      "civilOffsetSeconds": 50400,
+      "expected": {
+        "fajr": "2026-06-20T15:09:06Z",
+        "sunrise": "2026-06-20T16:24:28Z",
+        "dhuhr": "2026-06-20T22:31:24Z",
+        "asr": "2026-06-21T01:57:51Z",
+        "maghrib": "2026-06-21T04:38:21Z",
+        "isha": "2026-06-21T05:49:17Z"
+      }
+    },
+    {
+      "place": "Chatham",
+      "latitude": -43.95,
+      "longitude": -176.55,
+      "date": "2026-02-19",
+      "civilOffsetSeconds": 49500,
+      "expected": {
+        "fajr": "2026-02-18T15:22:47Z",
+        "sunrise": "2026-02-18T17:10:13Z",
+        "dhuhr": "2026-02-19T00:00:03Z",
+        "asr": "2026-02-19T03:48:03Z",
+        "maghrib": "2026-02-19T06:49:04Z",
+        "isha": "2026-02-19T08:29:02Z"
+      }
+    },
+    {
+      "place": "Chatham",
+      "latitude": -43.95,
+      "longitude": -176.55,
+      "date": "2026-02-20",
+      "civilOffsetSeconds": 49500,
+      "expected": {
+        "fajr": "2026-02-19T15:24:42Z",
+        "sunrise": "2026-02-19T17:11:35Z",
+        "dhuhr": "2026-02-19T23:59:57Z",
+        "asr": "2026-02-20T03:47:17Z",
+        "maghrib": "2026-02-20T06:47:29Z",
+        "isha": "2026-02-20T08:26:59Z"
+      }
+    },
+    {
+      "place": "Chatham",
+      "latitude": -43.95,
+      "longitude": -176.55,
+      "date": "2026-02-21",
+      "civilOffsetSeconds": 49500,
+      "expected": {
+        "fajr": "2026-02-20T15:26:35Z",
+        "sunrise": "2026-02-20T17:12:57Z",
+        "dhuhr": "2026-02-20T23:59:51Z",
+        "asr": "2026-02-21T03:46:29Z",
+        "maghrib": "2026-02-21T06:45:54Z",
+        "isha": "2026-02-21T08:24:57Z"
+      }
+    },
+    {
+      "place": "Chatham",
+      "latitude": -43.95,
+      "longitude": -176.55,
+      "date": "2026-07-01",
+      "civilOffsetSeconds": 45900,
+      "expected": {
+        "fajr": "2026-06-30T17:37:22Z",
+        "sunrise": "2026-06-30T19:21:44Z",
+        "dhuhr": "2026-06-30T23:50:00Z",
+        "asr": "2026-07-01T02:00:40Z",
+        "maghrib": "2026-07-01T04:18:23Z",
+        "isha": "2026-07-01T05:56:59Z"
+      }
+    },
+    {
+      "place": "Suva",
+      "latitude": -18.1416,
+      "longitude": 178.4419,
+      "date": "2026-09-19",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-09-18T16:46:41Z",
+        "sunrise": "2026-09-18T17:58:57Z",
+        "dhuhr": "2026-09-19T00:00:12Z",
+        "asr": "2026-09-19T03:23:02Z",
+        "maghrib": "2026-09-19T06:01:43Z",
+        "isha": "2026-09-19T07:09:49Z"
+      }
+    },
+    {
+      "place": "Suva",
+      "latitude": -18.1416,
+      "longitude": 178.4419,
+      "date": "2026-09-20",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-09-19T16:45:49Z",
+        "sunrise": "2026-09-19T17:58:06Z",
+        "dhuhr": "2026-09-19T23:59:51Z",
+        "asr": "2026-09-20T03:22:42Z",
+        "maghrib": "2026-09-20T06:01:52Z",
+        "isha": "2026-09-20T07:09:59Z"
+      }
+    },
+    {
+      "place": "Suva",
+      "latitude": -18.1416,
+      "longitude": 178.4419,
+      "date": "2026-09-21",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-09-20T16:44:56Z",
+        "sunrise": "2026-09-20T17:57:14Z",
+        "dhuhr": "2026-09-20T23:59:30Z",
+        "asr": "2026-09-21T03:22:21Z",
+        "maghrib": "2026-09-21T06:02:01Z",
+        "isha": "2026-09-21T07:10:09Z"
+      }
+    },
+    {
+      "place": "Taveuni",
+      "latitude": -16.85,
+      "longitude": -179.97,
+      "date": "2026-04-15",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-04-14T16:55:56Z",
+        "sunrise": "2026-04-14T18:08:18Z",
+        "dhuhr": "2026-04-15T00:00:01Z",
+        "asr": "2026-04-15T03:20:51Z",
+        "maghrib": "2026-04-15T05:51:31Z",
+        "isha": "2026-04-15T06:59:41Z"
+      }
+    },
+    {
+      "place": "Taveuni",
+      "latitude": -16.85,
+      "longitude": -179.97,
+      "date": "2026-04-16",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-04-15T16:56:04Z",
+        "sunrise": "2026-04-15T18:08:30Z",
+        "dhuhr": "2026-04-15T23:59:47Z",
+        "asr": "2026-04-16T03:20:28Z",
+        "maghrib": "2026-04-16T05:50:50Z",
+        "isha": "2026-04-16T06:59:04Z"
+      }
+    },
+    {
+      "place": "Taveuni",
+      "latitude": -16.85,
+      "longitude": -179.97,
+      "date": "2026-04-17",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-04-16T16:56:13Z",
+        "sunrise": "2026-04-16T18:08:42Z",
+        "dhuhr": "2026-04-16T23:59:33Z",
+        "asr": "2026-04-17T03:20:05Z",
+        "maghrib": "2026-04-17T05:50:10Z",
+        "isha": "2026-04-17T06:58:27Z"
+      }
+    },
+    {
+      "place": "Taveuni",
+      "latitude": -16.85,
+      "longitude": -179.97,
+      "date": "2026-09-01",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-08-31T16:54:46Z",
+        "sunrise": "2026-08-31T18:06:54Z",
+        "dhuhr": "2026-09-01T00:00:03Z",
+        "asr": "2026-09-01T03:21:22Z",
+        "maghrib": "2026-09-01T05:53:25Z",
+        "isha": "2026-09-01T07:01:23Z"
+      }
+    },
+    {
+      "place": "Taveuni",
+      "latitude": -16.85,
+      "longitude": -179.97,
+      "date": "2026-09-02",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-09-01T16:54:03Z",
+        "sunrise": "2026-09-01T18:06:08Z",
+        "dhuhr": "2026-09-01T23:59:44Z",
+        "asr": "2026-09-02T03:21:09Z",
+        "maghrib": "2026-09-02T05:53:33Z",
+        "isha": "2026-09-02T07:01:28Z"
+      }
+    },
+    {
+      "place": "Taveuni",
+      "latitude": -16.85,
+      "longitude": -179.97,
+      "date": "2026-09-03",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-09-02T16:53:20Z",
+        "sunrise": "2026-09-02T18:05:22Z",
+        "dhuhr": "2026-09-02T23:59:25Z",
+        "asr": "2026-09-03T03:20:56Z",
+        "maghrib": "2026-09-03T05:53:40Z",
+        "isha": "2026-09-03T07:01:33Z"
+      }
+    },
+    {
+      "place": "Adak",
+      "latitude": 51.88,
+      "longitude": -176.6581,
+      "date": "2026-02-22",
+      "civilOffsetSeconds": -36000,
+      "expected": {
+        "fajr": "2026-02-22T16:54:14Z",
+        "sunrise": "2026-02-22T18:46:19Z",
+        "dhuhr": "2026-02-23T00:00:02Z",
+        "asr": "2026-02-23T02:40:41Z",
+        "maghrib": "2026-02-23T05:14:36Z",
+        "isha": "2026-02-23T07:00:24Z"
+      }
+    },
+    {
+      "place": "Adak",
+      "latitude": 51.88,
+      "longitude": -176.6581,
+      "date": "2026-02-23",
+      "civilOffsetSeconds": -36000,
+      "expected": {
+        "fajr": "2026-02-23T16:52:13Z",
+        "sunrise": "2026-02-23T18:44:13Z",
+        "dhuhr": "2026-02-23T23:59:53Z",
+        "asr": "2026-02-24T02:42:01Z",
+        "maghrib": "2026-02-24T05:16:25Z",
+        "isha": "2026-02-24T07:02:08Z"
+      }
+    },
+    {
+      "place": "Adak",
+      "latitude": 51.88,
+      "longitude": -176.6581,
+      "date": "2026-02-24",
+      "civilOffsetSeconds": -36000,
+      "expected": {
+        "fajr": "2026-02-24T16:50:11Z",
+        "sunrise": "2026-02-24T18:42:06Z",
+        "dhuhr": "2026-02-24T23:59:44Z",
+        "asr": "2026-02-25T02:43:21Z",
+        "maghrib": "2026-02-25T05:18:14Z",
+        "isha": "2026-02-25T07:03:53Z"
+      }
+    },
+    {
+      "place": "Shemya",
+      "latitude": 52.7233,
+      "longitude": 174.113,
+      "date": "2026-03-07",
+      "civilOffsetSeconds": -36000,
+      "expected": {
+        "fajr": "2026-03-07T17:01:19Z",
+        "sunrise": "2026-03-07T18:55:34Z",
+        "dhuhr": "2026-03-08T00:34:24Z",
+        "asr": "2026-03-08T03:32:43Z",
+        "maghrib": "2026-03-08T06:14:12Z",
+        "isha": "2026-03-08T08:02:00Z"
+      }
+    },
+    {
+      "place": "Shemya",
+      "latitude": 52.7233,
+      "longitude": 174.113,
+      "date": "2026-03-08",
+      "civilOffsetSeconds": -32400,
+      "expected": {
+        "fajr": "2026-03-08T16:58:53Z",
+        "sunrise": "2026-03-08T18:53:16Z",
+        "dhuhr": "2026-03-09T00:34:09Z",
+        "asr": "2026-03-09T03:33:57Z",
+        "maghrib": "2026-03-09T06:16:02Z",
+        "isha": "2026-03-09T08:03:55Z"
+      }
+    },
+    {
+      "place": "Shemya",
+      "latitude": 52.7233,
+      "longitude": 174.113,
+      "date": "2026-10-31",
+      "civilOffsetSeconds": -32400,
+      "expected": {
+        "fajr": "2026-10-31T17:22:45Z",
+        "sunrise": "2026-10-31T19:19:21Z",
+        "dhuhr": "2026-11-01T00:07:05Z",
+        "asr": "2026-11-01T02:25:52Z",
+        "maghrib": "2026-11-01T04:54:04Z",
+        "isha": "2026-11-01T06:43:53Z"
+      }
+    },
+    {
+      "place": "Shemya",
+      "latitude": 52.7233,
+      "longitude": 174.113,
+      "date": "2026-11-01",
+      "civilOffsetSeconds": -36000,
+      "expected": {
+        "fajr": "2026-11-01T17:24:23Z",
+        "sunrise": "2026-11-01T19:21:12Z",
+        "dhuhr": "2026-11-02T00:07:04Z",
+        "asr": "2026-11-02T02:24:23Z",
+        "maghrib": "2026-11-02T04:52:11Z",
+        "isha": "2026-11-02T06:42:14Z"
+      }
+    },
+    {
+      "place": "Attu",
+      "latitude": 52.9,
+      "longitude": 172.9,
+      "date": "2026-08-15",
+      "civilOffsetSeconds": -32400,
+      "expected": {
+        "fajr": "2026-08-15T14:37:39Z",
+        "sunrise": "2026-08-15T17:10:30Z",
+        "dhuhr": "2026-08-16T00:32:47Z",
+        "asr": "2026-08-16T04:32:37Z",
+        "maghrib": "2026-08-16T07:53:55Z",
+        "isha": "2026-08-16T10:13:06Z"
+      }
+    },
+    {
+      "place": "Midway",
+      "latitude": 28.2072,
+      "longitude": -177.3735,
+      "date": "2026-02-01",
+      "civilOffsetSeconds": -39600,
+      "expected": {
+        "fajr": "2026-02-01T17:16:13Z",
+        "sunrise": "2026-02-01T18:36:42Z",
+        "dhuhr": "2026-02-02T00:03:08Z",
+        "asr": "2026-02-02T03:07:56Z",
+        "maghrib": "2026-02-02T05:29:52Z",
+        "isha": "2026-02-02T06:45:45Z"
+      }
+    },
+    {
+      "place": "Midway",
+      "latitude": 28.2072,
+      "longitude": -177.3735,
+      "date": "2026-02-02",
+      "civilOffsetSeconds": -39600,
+      "expected": {
+        "fajr": "2026-02-02T17:15:47Z",
+        "sunrise": "2026-02-02T18:36:09Z",
+        "dhuhr": "2026-02-03T00:03:15Z",
+        "asr": "2026-02-03T03:08:34Z",
+        "maghrib": "2026-02-03T05:30:40Z",
+        "isha": "2026-02-03T06:46:26Z"
+      }
+    },
+    {
+      "place": "Honolulu",
+      "latitude": 21.3069,
+      "longitude": -157.8583,
+      "date": "2026-02-01",
+      "civilOffsetSeconds": -36000,
+      "expected": {
+        "fajr": "2026-02-01T15:52:22Z",
+        "sunrise": "2026-02-01T17:08:35Z",
+        "dhuhr": "2026-02-01T22:45:04Z",
+        "asr": "2026-02-02T01:58:01Z",
+        "maghrib": "2026-02-02T04:21:46Z",
+        "isha": "2026-02-02T05:33:36Z"
+      }
+    },
+    {
+      "place": "Auckland",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "date": "2026-01-01",
+      "civilOffsetSeconds": 46800,
+      "expected": {
+        "fajr": "2025-12-31T15:13:41Z",
+        "sunrise": "2025-12-31T17:05:00Z",
+        "dhuhr": "2026-01-01T00:24:17Z",
+        "asr": "2026-01-01T04:15:57Z",
+        "maghrib": "2026-01-01T07:43:22Z",
+        "isha": "2026-01-01T09:26:57Z"
+      }
+    },
+    {
+      "place": "Auckland",
+      "latitude": -36.8485,
+      "longitude": 174.7633,
+      "date": "2026-06-21",
+      "civilOffsetSeconds": 43200,
+      "expected": {
+        "fajr": "2026-06-20T18:00:34Z",
+        "sunrise": "2026-06-20T19:33:40Z",
+        "dhuhr": "2026-06-21T00:22:39Z",
+        "asr": "2026-06-21T02:53:56Z",
+        "maghrib": "2026-06-21T05:11:39Z",
+        "isha": "2026-06-21T06:39:32Z"
+      }
+    },
+    {
+      "place": "London",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "date": "2026-01-01",
+      "civilOffsetSeconds": 0,
+      "expected": {
+        "fajr": "2026-01-01T06:02:40Z",
+        "sunrise": "2026-01-01T08:06:09Z",
+        "dhuhr": "2026-01-01T12:04:04Z",
+        "asr": "2026-01-01T13:45:32Z",
+        "maghrib": "2026-01-01T16:02:11Z",
+        "isha": "2026-01-01T17:59:02Z"
+      }
+    },
+    {
+      "place": "London",
+      "latitude": 51.5074,
+      "longitude": -0.1278,
+      "date": "2026-04-15",
+      "civilOffsetSeconds": 3600,
+      "expected": {
+        "fajr": "2026-04-15T02:56:32Z",
+        "sunrise": "2026-04-15T05:04:59Z",
+        "dhuhr": "2026-04-15T12:00:32Z",
+        "asr": "2026-04-15T15:48:47Z",
+        "maghrib": "2026-04-15T18:57:10Z",
+        "isha": "2026-04-15T20:57:47Z"
+      }
+    },
+    {
+      "place": "NewYork",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "date": "2026-01-01",
+      "civilOffsetSeconds": -18000,
+      "expected": {
+        "fajr": "2026-01-01T10:41:41Z",
+        "sunrise": "2026-01-01T12:20:04Z",
+        "dhuhr": "2026-01-01T16:59:41Z",
+        "asr": "2026-01-01T19:21:29Z",
+        "maghrib": "2026-01-01T21:39:26Z",
+        "isha": "2026-01-01T23:12:21Z"
+      }
+    },
+    {
+      "place": "NewYork",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "date": "2026-06-21",
+      "civilOffsetSeconds": -14400,
+      "expected": {
+        "fajr": "2026-06-21T07:18:30Z",
+        "sunrise": "2026-06-21T09:25:01Z",
+        "dhuhr": "2026-06-21T16:57:53Z",
+        "asr": "2026-06-21T20:58:11Z",
+        "maghrib": "2026-06-22T00:30:45Z",
+        "isha": "2026-06-22T02:28:00Z"
+      }
+    }
+  ]
+}

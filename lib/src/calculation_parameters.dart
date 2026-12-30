@@ -59,6 +59,20 @@ class CalculationParameters {
   /// from the coordinates.
   String? malaysiaZone;
 
+  /// The UTC offset of the local clock at noon of the requested date
+  ///
+  /// When set, the times are those of the solar day whose noon is nearest
+  /// local noon of the requested date. Set it near the International Date
+  /// Line, where the longitude alone can give the times of the date before or
+  /// after. It chooses the day only: it does not change how [PrayerTimes]
+  /// presents the times.
+  ///
+  /// It has no effect when it differs from the longitude's mean solar time by
+  /// more than 4 hours, measured around the clock, or when it is a day or
+  /// more, and never on published times. Null, the default, chooses the day
+  /// from the longitude.
+  Duration? civilOffset;
+
   CalculationParameters(
       {this.method = CalculationMethod.other,
       required this.fajrAngle,
@@ -72,7 +86,8 @@ class CalculationParameters {
       this.rounding = Rounding.nearest,
       this.hourAngleCorrection = HourAngleCorrection.iterative,
       this.polarCircleResolution = PolarCircleResolution.aqrabBalad,
-      this.malaysiaZone})
+      this.malaysiaZone,
+      this.civilOffset})
       : adjustments = adjustments ?? PrayerAdjustments(),
         methodAdjustments = methodAdjustments ?? PrayerAdjustments();
 

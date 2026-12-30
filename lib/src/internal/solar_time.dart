@@ -28,7 +28,8 @@ class SolarTime {
   final HourAngleCorrection _hourAngleCorrection;
 
   SolarTime(DateTime _today, Coordinates coordinates,
-      [this._hourAngleCorrection = HourAngleCorrection.iterative]) {
+      [this._hourAngleCorrection = HourAngleCorrection.iterative,
+      Duration? civilOffset]) {
     final today = _today;
 
     final tomorrow = today.add(Duration(days: 1));
@@ -41,7 +42,7 @@ class SolarTime {
 
     _approximateTransit = Astronomical.approximateTransit(coordinates.longitude,
         _solar.apparentSiderealTime, _solar.rightAscension,
-        correction: _hourAngleCorrection);
+        correction: _hourAngleCorrection, civilOffset: civilOffset);
     final solarAltitude = -50.0 / 60.0;
 
     _observer = coordinates;

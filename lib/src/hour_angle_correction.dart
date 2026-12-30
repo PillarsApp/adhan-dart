@@ -5,9 +5,10 @@ enum HourAngleCorrection {
   /// Repeats the hour angle correction until it converges or ten passes have
   /// run, rejects an Asr angle the sun does not reach that day, treats a day
   /// whose times come out of order, or less than five minutes apart, as one
-  /// whose times cannot be computed, and at longitudes near 180 degrees picks
-  /// the solar transit nearest the longitude's mean noon, so the times of
-  /// consecutive days never jump by a day. This is the default.
+  /// whose times cannot be computed, and at longitudes near 180 degrees,
+  /// unless `civilOffset` applies, picks the solar transit nearest the
+  /// longitude's mean noon, so the times of consecutive days never jump by a
+  /// day. This is the default.
   iterative,
 
   /// Applies the hour angle correction once and keeps every time it produces,
@@ -24,13 +25,13 @@ enum HourAngleCorrection {
   /// `muslim_world_league` differs by 50 minutes on 21 January and Fajr under
   /// `moon_sighting_committee` by 116 minutes on 17 May, under either rule.
   ///
-  /// [singlePass] also keeps the choice of day that versions before 2.4.0
-  /// made at longitudes near 180 degrees, so on some days its times fall a
-  /// day apart from those [iterative] returns. In 2026 that happens at Suva
-  /// from 20 September to 12 December, where [singlePass] returns the next
-  /// local day's times, and at the Chatham Islands from 4 to 19 February,
-  /// where [iterative] returns the next local day's times as it does there on
-  /// every other day.
+  /// Unless `civilOffset` applies, [singlePass] also keeps the choice of day
+  /// that versions before 2.4.0 made at longitudes near 180 degrees, so on
+  /// some days its times fall a day apart from those [iterative] returns. In
+  /// 2026 that happens at Suva from 20 September to 12 December, where
+  /// [singlePass] returns the next local day's times, and at the Chatham
+  /// Islands from 4 to 19 February, where [iterative] returns the next local
+  /// day's times as it does there on every other day.
   ///
   /// With the default `polarCircleResolution`, `aqrabBalad`, [singlePass] can
   /// return times out of order on polar days, because the search keeps the
