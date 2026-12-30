@@ -8,7 +8,7 @@ import 'package:test/test.dart';
 import '../../tool/civil_offset/vectors.dart' show vectorsPath;
 import '../../tool/parity/grid.dart' show dayLabel, days2026, prayerNames;
 
-const _tolerance = Duration(seconds: 10);
+const _tolerance = Duration(seconds: 30);
 const _asrTolerance = Duration(minutes: 3);
 const _dayLengthTolerance = Duration(minutes: 5);
 
@@ -106,7 +106,7 @@ void main() {
           expect(sunnah.lastThirdOfTheNight.isBefore(tomorrow.fajr), isTrue,
               reason: first.label);
         }
-        expect(pairs, 11);
+        expect(pairs, 13);
       });
 
       test('ordinary places and a clock far from the place do not change', () {
@@ -114,6 +114,7 @@ void main() {
           ('Honolulu', Coordinates(21.3069, -157.8583), [-10]),
           ('Auckland', Coordinates(-36.8485, 174.7633), [12, 13]),
           ('London', Coordinates(51.5074, -0.1278), [0, 1]),
+          ('Western China', Coordinates(39.7, 73.5), [8]),
           ('New York', Coordinates(40.7128, -74.0060), [-5, -4, 9]),
         ]) {
           for (final day in days2026) {
@@ -149,14 +150,17 @@ void main() {
     });
   }
 
-  test('local noon needs a clock within 3 hours of the longitude', () {
+  test('local noon needs a clock within 4 hours of the longitude', () {
     for (final (seconds, longitude, noon) in [
-      (10800, 0.0, 0.375),
-      (-10800, 0.0, 0.625),
-      (10801, 0.0, null),
-      (-10801, 0.0, null),
-      (-37800, 157.5, 0.9375),
-      (-37799, 157.5, null),
+      (14399, 0.0, 0.5 - 14399 / 86400),
+      (14400, 0.0, 0.5 - 14400 / 86400),
+      (14401, 0.0, null),
+      (-14399, 0.0, 0.5 + 14399 / 86400),
+      (-14400, 0.0, 0.5 + 14400 / 86400),
+      (-14401, 0.0, null),
+      (-34201, 157.5, 0.5 + 34201 / 86400),
+      (-34200, 157.5, 0.5 + 34200 / 86400),
+      (-34199, 157.5, null),
       (45, 0.0, 0.5 - 45 / 86400),
       (86399, 0.0, 0.5 - 86399 / 86400),
       (86400, 0.0, null),

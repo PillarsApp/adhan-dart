@@ -56,6 +56,15 @@ const _places = [
     '2026-02-23': Duration(hours: -10),
     '2026-02-24': Duration(hours: -10),
   }),
+  _Place('Shemya', 52.7233, 174.1130, {
+    '2026-03-07': Duration(hours: -10),
+    '2026-03-08': Duration(hours: -9),
+    '2026-10-31': Duration(hours: -9),
+    '2026-11-01': Duration(hours: -10),
+  }),
+  _Place('Attu', 52.9000, 172.9000, {
+    '2026-08-15': Duration(hours: -9),
+  }),
   _Place('Midway', 28.2072, -177.3735, {
     '2026-02-01': Duration(hours: -11),
     '2026-02-02': Duration(hours: -11),

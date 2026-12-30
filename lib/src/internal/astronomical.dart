@@ -197,14 +197,14 @@ class Astronomical {
 
   /// Local noon as a fraction of the UTC day of the same date, or null when
   /// the offset is unset, is a day or more, or differs from the longitude's
-  /// mean solar time by more than 3 hours, measured around the clock
+  /// mean solar time by more than 4 hours, measured around the clock
   /// @param civilOffset the UTC offset of the local clock at noon
   /// @param L the longitude
   /// @return local noon as a fraction of the UTC day
   static double? civilNoon(Duration? civilOffset, double L) {
     const secondsPerDay = 86400.0;
     const secondsPerDegree = 240.0;
-    const maximumClockDifference = 3 * 3600.0;
+    const maximumClockDifference = 4 * 3600.0;
     if (civilOffset == null) {
       return null;
     }
